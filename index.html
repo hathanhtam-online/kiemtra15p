@@ -1,35 +1,3 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>K12 GV Tam</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body {
-    width: 100%; height: 100%; overflow: hidden;
-    background: #000;
-    -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
-    touch-action: manipulation;
-  }
-  #frame {
-    position: fixed; top: 0; left: 0;
-    width: 100vw; height: 100vh; height: 100dvh;
-    border: 0; outline: 0; display: block;
-    background: #000;
-    opacity: 0; transition: opacity .35s ease;
-    transform: none; zoom: 1;
-  }
-  #frame.ready { opacity: 1; }
-  #loader {
-    position: fixed; inset: 0;
-    background: #000; color: #fff;
-    display: flex; align-items: center; justify-content: center;
-    z-index: 10; padding: 24px; text-align: center;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    transition: opacity .35s ease;
-  }
-  #loader.hide { opacity: 0; pointer-events: none; }
 <!doctype html>
 <html lang="vi">
 <head>
@@ -143,6 +111,62 @@
         }
       }, 6000);
       frame.src = targetSrc;
+    })();
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>K12 GV Tam</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #000;
+    -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+    touch-action: manipulation;
+  }
+  #frame {
+    position: fixed; top: 0; left: 0;
+    width: 100vw; height: 100vh; height: 100dvh;
+    border: 0; outline: 0; display: block;
+    background: #000;
+    opacity: 0; transition: opacity .35s ease;
+    transform: none; zoom: 1;
+  }
+  #frame.ready { opacity: 1; }
+  #loader {
+    position: fixed; inset: 0;
+    background: #000; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 10; padding: 24px; text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    transition: opacity .35s ease;
+  }
+  #loader.hide { opacity: 0; pointer-events: none; }
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Kiểm Tra 15 Phút Môn Toán – Hà Thanh Tâm</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #07142e; font-family: system-ui, -apple-system, sans-serif; color: #eef4ff; }
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+
     })();
   </script>
 </body>
