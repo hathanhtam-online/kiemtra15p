@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Kiểm Tra 15 Phút Môn Toán – Hà Thanh Tâm</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #07142e; font-family: system-ui, -apple-system, sans-serif; color: #eef4ff; }
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: radial-gradient(circle at 20% 15%, #12367c 0%, #07142e 58%, #040b1c 100%);
+      transition: opacity 0.28s ease;
+    }
+    #loader.done { opacity: 0; pointer-events: none; }
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 4px solid rgba(147, 180, 245, 0.25);
+      border-top-color: #38bdf8;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .title { font-size: 1.05rem; font-weight: 700; letter-spacing: 0.03em; }
+    .sub { font-size: 0.86rem; color: #93b4f5; text-align: center; padding: 0 20px; }
+    #app-frame {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #f3f7ff;
+    }
+    #error-box {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #07142e;
+    }
+    .err-card {
+      max-width: 420px;
+      width: 100%;
+      background: #0d2149;
+      border: 1px solid rgba(147, 180, 245, 0.25);
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+    }
+    .err-card h1 { font-size: 1.15rem; margin-bottom: 10px; color: #fca5a5; }
+    .err-card p { font-size: 0.9rem; color: #cbdfff; line-height: 1.5; }
+  </style>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+<body>
+  <div id="loader">
+    <div class="spinner"></div>
+    <p class="title">KIỂM TRA 15 PHÚT MÔN TOÁN</p>
+    <p class="sub">Đang kết nối phiên làm bài bảo mật...</p>
+  </div>
+  <div id="error-box">
+    <div class="err-card">
+      <h1>Không thể khởi chạy</h1>
+      <p id="error-msg">Liên kết đích không hợp lệ hoặc không thể tải nội dung.</p>
+    </div>
+  </div>
+  <iframe id="app-frame" title="Kiểm Tra 15 Phút Môn Toán" allow="geolocation *; autoplay *; fullscreen *" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <script>
+    (function () {
+      var allowedBase = "https://may.k12.com.x10.mx/gv-tam/";
+      var allowedOrigin = "https://may.k12.com.x10.mx";
+      var targetSrc = "https://may.k12.com.x10.mx/gv-tam/?k=d49ad0f527a78f90980ef371061e288c712991fb58ec6354";
+      var frame = document.getElementById('app-frame');
+      var loader = document.getElementById('loader');
+      var errBox = document.getElementById('error-box');
+      var errMsg = document.getElementById('error-msg');
+      function showError(msg) {
+        loader.classList.add('done');
+        errMsg.textContent = msg;
+        errBox.style.display = 'flex';
+      }
+      try {
+        var check = new URL(targetSrc);
+        if (check.origin !== allowedOrigin || check.href.indexOf(allowedBase) !== 0) {
+          showError('Nguồn đích không khớp với máy chủ được phép.');
+          return;
+        }
+      } catch (e) {
+        showError('Địa chỉ máy chủ không hợp lệ.');
+        return;
+      }
+      var settled = false;
+      frame.addEventListener('load', function () {
+        settled = true;
+        loader.classList.add('done');
+      });
+      setTimeout(function () {
+        if (!settled) {
+          loader.querySelector('.sub').textContent = 'Kết nối đang chậm, vui lòng chờ trong giây lát...';
+        }
+      }, 6000);
+      frame.src = targetSrc;
+    })();
+  </script>
+</body>
+</html>
