@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>K12 GV Tam</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #000;
+    -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+    touch-action: manipulation;
+  }
+  #frame {
+    position: fixed; top: 0; left: 0;
+    width: 100vw; height: 100vh; height: 100dvh;
+    border: 0; outline: 0; display: block;
+    background: #000;
+    opacity: 0; transition: opacity .35s ease;
+    transform: none; zoom: 1;
+  }
+  #frame.ready { opacity: 1; }
+  #loader {
+    position: fixed; inset: 0;
+    background: #000; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 10; padding: 24px; text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    transition: opacity .35s ease;
+  }
+  #loader.hide { opacity: 0; pointer-events: none; }
+  #loader .box {
+    display: flex; flex-direction: column; align-items: center; gap: 22px;
+  }
+  #loader .spinner {
+    width: 48px; height: 48px;
+    border: 3px solid rgba(255,255,255,.18);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #loader .msg {
+    font-size: 16px; line-height: 1.55;
+    max-width: 340px; font-weight: 500;
+  }
+  #loader.error .spinner { display: none; }
+  #loader.error .msg { color: #ffd54f; font-size: 17px; }
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="box">
+    <div class="spinner"></div>
+    <div class="msg" id="msg">Đang kết nối đến sever của cô Tâm...</div>
+  </div>
+</div>
+
+<iframe id="frame"
+  src="https://may.k12.com.x10.mx/gv-tam/index.html"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; camera; microphone; geolocation"
+  allowfullscreen
+  referrerpolicy="no-referrer"
+  scrolling="no"
+  loading="eager"
+  importance="high"
+  fetchpriority="high"></iframe>
+
+<script>
+(function () {
+  var URL = 'https://may.k12.com.x10.mx/gv-tam/index.html';
+  var frame   = document.getElementById('frame');
+  var loader  = document.getElementById('loader');
+  var msgEl   = document.getElementById('msg');
+  var done    = false;
+
+  function showFrame() {
+    if (done) return;
+    done = true;
+    frame.classList.add('ready');
+    loader.classList.add('hide');
+    setTimeout(function () {
+      if (loader.parentNode) loader.parentNode.removeChild(loader);
+    }, 500);
+  }
+
+  function showError() {
+    if (done) return;
+    done = true;
+    loader.classList.add('error');
+    msgEl.textContent = 'Máy chủ đang bảo trì, vui lòng quay lại sau!';
+  }
+
+  frame.addEventListener('load', showFrame);
+  frame.addEventListener('error', showError);
+
+  function probe() {
+    if (!('fetch' in window)) return;
+    try {
+      var ctrl = new AbortController();
+      var t = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 12000);
+      fetch(URL, { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal })
+        .then(function () { clearTimeout(t); })
+        .catch(function () { clearTimeout(t); showError(); });
+    } catch (e) { /* ignore */ }
+  }
+  probe();
+
+  setTimeout(function () { if (!done) showFrame(); }, 15000);
+
+  function resize() {
+    var w = window.innerWidth, h = window.innerHeight;
+    frame.style.width  = w + 'px';
+    frame.style.height = h + 'px';
+  }
+  window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', function () { setTimeout(resize, 60); });
+  resize();
+
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+  document.addEventListener('dblclick', function (e) { e.preventDefault(); }, { passive: false });
+  document.addEventListener('touchmove', function (e) {
+    if (e.touches.length > 1) e.preventDefault();
+  }, { passive: false });
+})();
+</script>
+
+</body>
+</html>
